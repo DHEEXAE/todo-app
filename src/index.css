@@ -1,0 +1,91 @@
+:root {
+  --bg: #f4f5fb;
+  --surface: #ffffff;
+  --surface-muted: #f7f8fc;
+  --text: #1c1f2b;
+  --text-muted: #6b7185;
+  --border: #e4e6f0;
+  --accent: #5b6cff;
+  --accent-strong: #4453e6;
+  --accent-soft: #eef0ff;
+  --danger: #e5484d;
+  --danger-soft: #fdecec;
+  --shadow: 0 24px 60px -24px rgba(41, 47, 87, 0.25);
+  --radius: 18px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1117;
+    --surface: #171a23;
+    --surface-muted: #1e222d;
+    --text: #eef0f7;
+    --text-muted: #9aa1b4;
+    --border: #2a2f3d;
+    --accent: #7d8bff;
+    --accent-strong: #9aa5ff;
+    --accent-soft: #222741;
+    --danger: #ff6b6f;
+    --danger-soft: #3a1f24;
+    --shadow: 0 24px 70px -30px rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 48px 20px 80px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60% 60% at 12% 0%, rgba(91, 108, 255, 0.22), transparent 70%),
+    radial-gradient(50% 50% at 95% 12%, rgba(155, 91, 255, 0.18), transparent 70%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
