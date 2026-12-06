@@ -2,6 +2,9 @@ import { useMemo, useState } from 'react'
 import TodoForm from './components/TodoForm'
 import TodoList from './components/TodoList'
 import FilterBar from './components/FilterBar'
+import InstallPrompt from './components/InstallPrompt'
+import ShareButton from './components/ShareButton'
+import Watermark from './components/Watermark'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import './App.css'
 
@@ -65,39 +68,51 @@ export default function App() {
       : `${remaining} ${remaining === 1 ? 'task' : 'tasks'} left · ${completed} done`
 
   return (
-    <main className="app">
-      <header className="app__header">
-        <p className="app__eyebrow">A tiny focus tool</p>
-        <h1 className="app__title">My Tasks</h1>
-        <p className="app__summary" aria-live="polite">
-          {summary}
-        </p>
-      </header>
+    <>
+      <Watermark />
+      <main className="app">
+        <header className="app__header">
+          <div className="app__top">
+            <div>
+              <p className="app__eyebrow">A tiny focus tool</p>
+              <h1 className="app__title">My Tasks</h1>
+            </div>
+            <div className="app__actions">
+              <InstallPrompt />
+              <ShareButton />
+            </div>
+          </div>
+          <p className="app__summary" aria-live="polite">
+            {summary}
+          </p>
+        </header>
 
-      <TodoForm onAdd={addTodo} />
+        <TodoForm onAdd={addTodo} />
 
-      <FilterBar
-        filters={FILTERS}
-        active={filter}
-        onChange={setFilter}
-        counts={{ all: todos.length, active: remaining, completed }}
-      />
+        <FilterBar
+          filters={FILTERS}
+          active={filter}
+          onChange={setFilter}
+          counts={{ all: todos.length, active: remaining, completed }}
+        />
 
-      <TodoList
-        todos={visibleTodos}
-        filter={filter}
-        onToggle={toggleTodo}
-        onDelete={deleteTodo}
-        onEdit={editTodo}
-      />
+        <TodoList
+          todos={visibleTodos}
+          filter={filter}
+          onToggle={toggleTodo}
+          onDelete={deleteTodo}
+          onEdit={editTodo}
+        />
 
-      {completed > 0 && (
         <footer className="app__footer">
-          <button type="button" className="link-button" onClick={clearCompleted}>
-            Clear completed
-          </button>
+          <span className="app__credit">created by DHEE</span>
+          {completed > 0 && (
+            <button type="button" className="link-button" onClick={clearCompleted}>
+              Clear completed
+            </button>
+          )}
         </footer>
-      )}
-    </main>
+      </main>
+    </>
   )
 }

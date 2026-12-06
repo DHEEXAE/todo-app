@@ -1,4 +1,6 @@
 .app {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 620px;
   padding: 40px 36px 30px;
@@ -34,6 +36,93 @@
   margin: 10px 0 0;
   font-size: 0.95rem;
   color: var(--text-muted);
+}
+
+.app__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+/* ---------- small pill buttons ---------- */
+
+.ghost-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-muted);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.12s ease,
+    filter 0.15s ease;
+}
+
+.ghost-button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ghost-button:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.ghost-button:active {
+  transform: translateY(1px);
+}
+
+.ghost-button--accent {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), #8a5bff);
+  border-color: transparent;
+}
+
+.ghost-button--accent:hover {
+  color: #fff;
+  filter: brightness(1.06);
+}
+
+/* ---------- creator watermark ---------- */
+
+.watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.watermark__mark {
+  position: absolute;
+  right: -4vw;
+  bottom: -7vh;
+  font-size: clamp(120px, 30vw, 300px);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  opacity: 0.07;
+  transform: rotate(-12deg);
 }
 
 /* ---------- add form ---------- */
@@ -292,10 +381,21 @@
 
 .app__footer {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-top: 18px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
+}
+
+.app__credit {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.75;
 }
 
 .link-button {
@@ -356,6 +456,15 @@
   .app {
     padding: 28px 20px 22px;
     border-radius: 22px;
+  }
+
+  .app__top {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .app__actions {
+    justify-content: flex-start;
   }
 
   .todo-item__actions {
